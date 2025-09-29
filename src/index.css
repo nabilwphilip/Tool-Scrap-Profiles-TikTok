@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Solo Leveling inspired dark theme */
+    --background: 240 10% 8%;
+    --foreground: 260 15% 95%;
+
+    --card: 240 10% 10%;
+    --card-foreground: 260 15% 95%;
+
+    --popover: 240 10% 12%;
+    --popover-foreground: 260 15% 95%;
+
+    /* Hunter purple primary */
+    --primary: 260 85% 58%;
+    --primary-foreground: 260 15% 95%;
+    --primary-glow: 260 100% 70%;
+
+    /* Dark secondary with purple tint */
+    --secondary: 250 15% 15%;
+    --secondary-foreground: 260 15% 90%;
+
+    /* Muted dark tones */
+    --muted: 240 8% 18%;
+    --muted-foreground: 250 10% 65%;
+
+    /* Accent blue-purple */
+    --accent: 250 75% 55%;
+    --accent-foreground: 260 15% 95%;
+
+    --destructive: 0 75% 58%;
+    --destructive-foreground: 260 15% 95%;
+
+    /* Dark borders and inputs */
+    --border: 240 12% 20%;
+    --input: 240 12% 16%;
+    --ring: 260 85% 58%;
+
+    --radius: 0.75rem;
+
+    /* Custom Hunter gradients */
+    --gradient-hunter: linear-gradient(135deg, hsl(260 85% 58%), hsl(280 75% 65%));
+    --gradient-dark: linear-gradient(180deg, hsl(240 10% 10%), hsl(240 12% 8%));
+    --gradient-card: linear-gradient(145deg, hsl(240 12% 12%), hsl(250 15% 15%));
+    
+    /* Glowing effects */
+    --shadow-hunter: 0 10px 40px -10px hsl(260 85% 58% / 0.4);
+    --shadow-glow: 0 0 30px hsl(260 100% 70% / 0.3);
+    --shadow-card: 0 8px 32px -8px hsl(240 50% 5% / 0.8);
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode uses same Hunter theme */
+    --background: 240 10% 6%;
+    --foreground: 260 15% 95%;
+
+    --card: 240 10% 8%;
+    --card-foreground: 260 15% 95%;
+
+    --popover: 240 10% 10%;
+    --popover-foreground: 260 15% 95%;
+
+    --primary: 260 90% 65%;
+    --primary-foreground: 240 10% 8%;
+    --primary-glow: 260 100% 75%;
+
+    --secondary: 250 15% 12%;
+    --secondary-foreground: 260 15% 92%;
+
+    --muted: 240 8% 15%;
+    --muted-foreground: 250 10% 70%;
+
+    --accent: 250 80% 60%;
+    --accent-foreground: 260 15% 95%;
+
+    --destructive: 0 80% 62%;
+    --destructive-foreground: 260 15% 95%;
+
+    --border: 240 12% 18%;
+    --input: 240 12% 14%;
+    --ring: 260 90% 65%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(180deg, hsl(var(--background)), hsl(240 10% 6%));
+    min-height: 100vh;
+  }
+
+  /* Hunter-specific styles */
+  .hunter-glow {
+    box-shadow: var(--shadow-hunter);
+  }
+
+  .hunter-card {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .hunter-gradient {
+    background: var(--gradient-hunter);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary-glow));
+  }
+}
